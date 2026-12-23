@@ -1,0 +1,8 @@
+{
+  "name": "Home Oomi",
+  "country": "FI",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "home-oomi.zip"
+}

@@ -1,0 +1,47 @@
+{
+  "title": "OmaOomi",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in to Oomi",
+        "description": "Use the same email address and password as on the OmaOomi website (omaoomi.fi).",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        }
+      },
+      "metering_point": {
+        "title": "Choose metering point",
+        "description": "Choose the metering point to fetch electricity consumption for.",
+        "data": {
+          "metering_point": "Metering point"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Oomi. Try again later.",
+      "invalid_auth": "Invalid email address or password.",
+      "no_metering_points": "No electricity consumption metering points were found on this account.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details."
+    },
+    "abort": {
+      "already_configured": "This metering point has already been added."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_consumption": {
+        "name": "Total electricity consumption"
+      },
+      "today_consumption": {
+        "name": "Electricity consumption today"
+      },
+      "total_cost": {
+        "name": "Total electricity cost"
+      },
+      "today_cost": {
+        "name": "Electricity cost today"
+      }
+    }
+  }
+}

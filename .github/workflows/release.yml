@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  zip-release:
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: write
+    steps:
+      - uses: "actions/checkout@v7"
+
+      - name: Build zip
+        id: zip
+        run: |
+          FILENAME=$(jq -r '.filename // empty' hacs.json)
+          ZIP_RELEASE=$(jq -r '.zip_release // false' hacs.json)
+          if [ "$ZIP_RELEASE" != "true" ] || [ -z "$FILENAME" ]; then
+            echo "zip_release is not enabled in hacs.json, skipping"
+            exit 0
+          fi
+          DIR=$(find custom_components -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          (cd "$DIR" && zip -r "$GITHUB_WORKSPACE/$FILENAME" . -x "*__pycache__*")
+          echo "path=$GITHUB_WORKSPACE/$FILENAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload zip to release
+        if: steps.zip.outputs.path != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "${{ steps.zip.outputs.path }}" --clobber
+

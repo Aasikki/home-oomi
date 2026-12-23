@@ -1,0 +1,47 @@
+{
+  "title": "OmaOomi",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kirjaudu Oomiin",
+        "description": "Käytä samaa sähköpostiosoitetta ja salasanaa kuin OmaOomi-verkkopalvelussa (omaoomi.fi).",
+        "data": {
+          "username": "Sähköpostiosoite",
+          "password": "Salasana"
+        }
+      },
+      "metering_point": {
+        "title": "Valitse mittauspiste",
+        "description": "Valitse mittauspiste, jonka sähkönkulutus haetaan.",
+        "data": {
+          "metering_point": "Mittauspiste"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Oomiin ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
+      "invalid_auth": "Virheellinen sähköpostiosoite tai salasana.",
+      "no_metering_points": "Tililtä ei löytynyt sähkönkulutuksen mittauspisteitä.",
+      "unknown": "Odottamaton virhe. Katso tarkemmat tiedot Home Assistantin lokista."
+    },
+    "abort": {
+      "already_configured": "Tämä mittauspiste on jo lisätty."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_consumption": {
+        "name": "Sähkönkulutus yhteensä"
+      },
+      "today_consumption": {
+        "name": "Sähkönkulutus tänään"
+      },
+      "total_cost": {
+        "name": "Sähkökustannus yhteensä"
+      },
+      "today_cost": {
+        "name": "Sähkökustannus tänään"
+      }
+    }
+  }
+}
