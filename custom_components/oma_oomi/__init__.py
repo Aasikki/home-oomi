@@ -52,7 +52,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             await async_import_hourly(
                 hass, client, store, energy_meta, cost_meta, state, now
             )
-        except (InvalidAuth, CannotConnect) as err:
+        except InvalidAuth as err:
+            if setup:
+                raise
+            _LOGGER.warning("OmaOomi update failed, will retry: %s", err)
+            entry.async_start_reauth(hass)
+            return
+        except CannotConnect as err:
             if setup:
                 raise
             _LOGGER.warning("OmaOomi update failed, will retry: %s", err)

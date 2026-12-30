@@ -16,6 +16,13 @@
         "data": {
           "metering_point": "Mittauspiste"
         }
+      },
+      "reauth_confirm": {
+        "title": "Todenna OmaOomi uudelleen",
+        "description": "Anna käyttäjän {username} uusi salasana.",
+        "data": {
+          "password": "Salasana"
+        }
       }
     },
     "error": {
