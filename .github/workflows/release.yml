@@ -14,6 +14,30 @@ jobs:
     steps:
       - uses: "actions/checkout@v7"
 
+      - name: Set manifest version from release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release tag: '$TAG' (expected vX.Y.Z or vX.Y.Z-prerelease)" >&2
+            exit 1
+          fi
+          python3 - "$TAG" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          manifests = sorted(Path("custom_components").glob("*/manifest.json"))
+          if len(manifests) != 1:
+              raise ValueError(f"Expected 1 manifest.json, found {len(manifests)}: {manifests}")
+          manifest = manifests[0]
+          data = json.loads(manifest.read_text(encoding="utf-8"))
+          if "version" not in data:
+              raise KeyError(f"Missing 'version' key in {manifest}")
+          data["version"] = sys.argv[1]
+          manifest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+
       - name: Build zip
         id: zip
         run: |
@@ -33,4 +57,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" "${{ steps.zip.outputs.path }}" --clobber
-
