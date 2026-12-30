@@ -16,6 +16,13 @@
         "data": {
           "metering_point": "Metering point"
         }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate OmaOomi",
+        "description": "Enter the new password for {username}.",
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
