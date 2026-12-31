@@ -66,7 +66,11 @@ class OmaOomiEnergySensor(SensorEntity):
         else:
             self._attr_translation_key = "total_cost" if cost else "total_consumption"
             self._attr_unique_id = f"{mp}_total_{suffix}"
-            self._attr_state_class = SensorStateClass.TOTAL_INCREASING
+            self._attr_state_class = (
+                SensorStateClass.TOTAL
+                if cost
+                else SensorStateClass.TOTAL_INCREASING
+            )
         self._digits = digits
         self._attr_device_info = {
             "identifiers": {(DOMAIN, mp)},
