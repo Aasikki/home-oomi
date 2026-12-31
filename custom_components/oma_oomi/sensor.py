@@ -1,6 +1,7 @@
 """Sensor platform for OmaOomi."""
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -62,7 +63,11 @@ class OmaOomiEnergySensor(SensorEntity):
         if daily:
             self._attr_translation_key = "today_cost" if cost else "today_consumption"
             self._attr_unique_id = f"{mp}_today_{suffix}"
-            self._attr_state_class = SensorStateClass.TOTAL_INCREASING
+            self._attr_state_class = (
+                SensorStateClass.TOTAL
+                if cost
+                else SensorStateClass.TOTAL_INCREASING
+            )
         else:
             self._attr_translation_key = "total_cost" if cost else "total_consumption"
             self._attr_unique_id = f"{mp}_total_{suffix}"
@@ -89,6 +94,13 @@ class OmaOomiEnergySensor(SensorEntity):
     def _handle_update(self, entry_id: str) -> None:
         if entry_id == self._entry_id:
             self.async_write_ha_state()
+
+    @property
+    def last_reset(self) -> datetime | None:
+        """Return the start of the local day for the daily cost sensor."""
+        if self._daily and self._cost:
+            return dt_util.start_of_local_day()
+        return None
 
     @property
     def native_value(self) -> float:
