@@ -62,7 +62,7 @@ class OmaOomiEnergySensor(SensorEntity):
         if daily:
             self._attr_translation_key = "today_cost" if cost else "today_consumption"
             self._attr_unique_id = f"{mp}_today_{suffix}"
-            self._attr_state_class = SensorStateClass.TOTAL
+            self._attr_state_class = SensorStateClass.TOTAL_INCREASING
         else:
             self._attr_translation_key = "total_cost" if cost else "total_consumption"
             self._attr_unique_id = f"{mp}_total_{suffix}"
